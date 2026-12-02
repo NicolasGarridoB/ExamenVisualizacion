@@ -8,7 +8,7 @@
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
   const PASOS = ['trailer', 'contexto', 'hallazgo', 'evidencia', 'recomendacion', 'impacto'];
-  const COLOR = { rojo: '#e50914', azul: '#8ab4d6', gris: '#5f5f5f', grisTxt: '#9a9a9a', texto: '#f5f5f1', texto2: '#b3b3b3', grid: '#2c2c2c' };
+  const COLOR = { rojo: '#e50914', azul: '#8ab4d6', gris: '#5f5f5f', grisTxt: '#c8c8c8', texto: '#f5f5f1', texto2: '#b3b3b3', grid: '#2c2c2c' };
   const DESTACADOS = { 'Animación': COLOR.rojo, 'Acción': COLOR.azul, 'Drama': COLOR.azul };
   const IDIOMAS = { lv: 'letón', en: 'inglés', ja: 'japonés', ko: 'coreano', es: 'español', pt: 'portugués', fr: 'francés', de: 'alemán', it: 'italiano', zh: 'chino', hi: 'hindi' };
   const ANIOS = { desde: D.meta.anio_min, hasta: D.meta.anio_max };
@@ -18,41 +18,19 @@
   const tablasDatos = {};
 
   /* ---------- Vincular claves y metadatos de pósters para POPULARES ---------- */
-  function enriquecerClavesPopulares() {
-    const POSTERS = window.POSTERS || {};
-    const norm = s => String(s || '').toLowerCase().trim();
-    const porTituloAnio = {};
-
-    [].concat(D.joyas || [], D.animacion || []).forEach(item => {
-      if (item && item.ti) {
-        porTituloAnio[norm(item.ti) + '|' + item.a] = item;
-      }
-    });
-
-    const todasClaves = Object.keys(POSTERS);
-    const idxInicioPop = todasClaves.indexOf('P950396');
-    const colaClavesPop = idxInicioPop >= 0
-      ? todasClaves.slice(idxInicioPop).filter(k => k.startsWith('P'))
-      : [];
-    let cursorCola = 0;
-
-    POP.forEach(p => {
-      if (p.k) { if (!p.tmdb) p.tmdb = String(p.k).replace(/^[PS]/, ''); return; }
-      const conocido = porTituloAnio[norm(p.ti) + '|' + p.a];
-      if (conocido) {
-        if (!p.k && conocido.k) p.k = conocido.k;
-        if (!p.tmdb && conocido.tmdb) p.tmdb = conocido.tmdb;
-        if (!p.d && conocido.d) p.d = conocido.d;
-        if (!p.wr && conocido.wr) p.wr = conocido.wr;
-      }
-      if (!p.k && !p.tmdb && cursorCola < colaClavesPop.length) {
-        p.k = colaClavesPop[cursorCola++];
-      }
-      if (!p.tmdb && p.k) {
-        p.tmdb = String(p.k).replace(/^[PS]/, '');
-      }
-    });
+  function enriquecerClavesPopulares() {   // populares.js trae la clave k (tipo + id de TMDB) de cada título
+    POP.forEach(p => { if (p.k && !p.tmdb) p.tmdb = String(p.k).replace(/^[PS]/, ''); });
   }
+
+  /* Sin internet: si un póster no carga, se reemplaza por una tarjeta con el título */
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG' || !img.dataset.titulo) return;
+    const div = document.createElement('div');
+    div.className = 'ficha-poster-fallback';
+    div.textContent = img.dataset.titulo;
+    img.replaceWith(div);
+  }, true);
 
   /* ---------- Plotly: tema común ---------- */
   const BASE = {
@@ -244,7 +222,7 @@
     const tipoTxt = esPeli ? 'películas' : 'series';
     $('#sub-graf-seg').textContent = '% de las ' + tipoTxt + ' de cada género con atención ≥ ' + num(r.med, 1) + ' y nota ≥ 7 · ' + tipoTxt + ' con ≥ ' + st.umbral + ' votos · géneros con al menos 100 títulos';
     $('#t-graf-seg').textContent = pos === 1
-      ? 'Animación es el género con más apuestas seguras: ' + pct(an.pct, 0) + ' de sus ' + tipoTxt + ', ' + num(an.pct / r.total.pct, 1) + ' veces el ' + pct(r.total.pct, 0) + ' del catálogo'
+      ? 'En ' + tipoTxt + ' con ≥ ' + st.umbral + ' votos, Animación es el género con más apuestas seguras: ' + num(an.pct, 1) + ' % vs. ' + num(r.total.pct, 1) + ' % del catálogo (' + num(an.pct / r.total.pct, 1) + ' veces)'
       : 'En ' + tipoTxt + ' Animación no lidera: ' + lider.nombre + ' tiene más apuestas seguras (' + pct(lider.pct, 0) + ' vs. ' + pct(an.pct, 0) + ')';
     $('#t-evidencia').textContent = esPeli
       ? 'Animación tiene la mayor proporción de apuestas seguras, y lo mantiene con cualquier mínimo de votos'
@@ -255,10 +233,10 @@
       text: gs.map(g => pct(g.pct, 0)), textposition: 'outside', cliponaxis: false,
       textfont: { color: gs.map(g => g.nombre === 'Animación' ? '#ff6a71' : COLOR.texto2), size: 13 },
       customdata: gs.map(g => num(g.ok) + ' de ' + num(g.n)),
-      hovertemplate: '<b>%{y}</b>: %{text} son apuesta segura (%{customdata})<extra></extra>',
+      hovertemplate: '<b>%{y}</b><br>Apuestas seguras: %{text}<br>%{customdata} títulos<extra></extra>',
     }], {
-      height: Math.max(440, gs.length * 24 + 80), margin: { l: 130, r: 50, t: 30, b: 40 }, showlegend: false, bargap: 0.25,
-      xaxis: { range: [0, Math.max(...gs.map(g => g.pct)) * 1.15], ticksuffix: ' %', gridcolor: COLOR.grid, zeroline: false },
+      height: Math.max(460, gs.length * 24 + 100), margin: { l: 130, r: 50, t: 30, b: 60 }, showlegend: false, bargap: 0.25,
+      xaxis: { range: [0, Math.max(...gs.map(g => g.pct)) * 1.15], ticksuffix: ' %', gridcolor: COLOR.grid, zeroline: false, title: { text: (st.tipo === 'Película' ? 'Películas' : 'Series') + ' del género que son apuesta segura (%)', font: { size: 13, color: COLOR.texto2 } } },
       yaxis: { automargin: true, tickfont: { size: 13 } },
       shapes: [{ type: 'line', xref: 'x', yref: 'paper', x0: r.total.pct, x1: r.total.pct, y0: 0, y1: 1, line: { color: '#bbb', width: 1.5, dash: 'dash' } }],
       annotations: [{ xref: 'x', yref: 'paper', x: r.total.pct, y: 1, yanchor: 'bottom', xanchor: 'left', showarrow: false, text: ' catálogo ' + pct(r.total.pct, 0), font: { color: COLOR.texto2, size: 12 } }],
@@ -319,13 +297,13 @@
       const minC = Math.min(...lista.map(x => x.c)), minV = Math.min(...lista.map(x => x.v));
       $('#t-lista').textContent = 'Las 10 películas del piloto: todas con nota de 7 o más (mínimo ' + num(minV, 2) + ') y al menos ' + num(minC) + ' votos';
     } else {
-      $('#t-lista').textContent = 'Reserva: 10 películas más que cumplen la regla, por si un título no está disponible';
+      $('#t-lista').textContent = 'Reserva: ' + lista.length + ' películas más que cumplen la regla, por si un título no está disponible';
     }
     const grid = $('#grid-posters');
     grid.innerHTML = lista.map((j, idx) => {
       const ruta = buscarRutaPoster(j);
       const imgHtml = ruta
-        ? '<img src="https://image.tmdb.org/t/p/w342' + ruta + '" alt="Póster de ' + j.ti.replace(/"/g, '&quot;') + '" loading="lazy">'
+        ? '<img src="https://image.tmdb.org/t/p/w342' + ruta + '" alt="Póster de ' + j.ti.replace(/"/g, '&quot;') + '" loading="lazy" data-titulo="' + j.ti.replace(/"/g, '&quot;') + '">'
         : '<div class="ficha-poster-fallback">' + j.ti + '</div>';
       return '<article class="poster-card" role="button" tabindex="0" data-idx="' + idx + '" aria-label="Ver detalles de ' + j.ti.replace(/"/g, '&quot;') + '">' +
         '<div class="poster-img-wrap">' + imgHtml + '<span class="poster-nota">★ ' + num(j.v, 1) + '</span><span class="poster-badge-ver">Ver detalles</span></div>' +
@@ -408,7 +386,7 @@
     const contPoster = $('#ficha-poster');
     const ruta = buscarRutaPoster(t);
     contPoster.innerHTML = ruta
-      ? '<img src="https://image.tmdb.org/t/p/w342' + ruta + '" alt="Póster de ' + t.ti.replace(/"/g, '&quot;') + '">'
+      ? '<img src="https://image.tmdb.org/t/p/w342' + ruta + '" alt="Póster de ' + t.ti.replace(/"/g, '&quot;') + '" data-titulo="' + t.ti.replace(/"/g, '&quot;') + '">'
       : '<div class="ficha-poster-fallback">' + t.ti + '</div>';
 
     // Encabezado
@@ -438,7 +416,7 @@
     fila.className = 'mosaicos';
     fila.appendChild(mosaico(cumple ? 'Sí' : 'No', 'Cumple la regla', 'Atención ≥ ' + num(med, 1) + ', nota ≥ 7 y al menos 72 votos.'));
     fila.appendChild(mosaico('★ ' + num(t.v, 1), 'Nota de la audiencia', (difNota >= 0 ? '+' : '') + num(difNota, 1) + ' puntos sobre la media de películas (' + num(T.nota_media, 2) + ').'));
-    fila.appendChild(mosaico(num(t.p, 1), 'Atención del público', num(veces, 0) + ' veces la mediana del catálogo (' + num(med, 1) + ').'));
+    fila.appendChild(mosaico(num(t.p, 1), 'Atención del público', num(veces, veces < 10 ? 1 : 0) + ' veces la mediana del catálogo (' + num(med, 1) + ').'));
     fila.appendChild(mosaico(num(t.c), 'Votos', 'Más de 72: la nota es confiable.'));
     por.appendChild(fila);
 
@@ -460,7 +438,7 @@
       b.type = 'button';
       b.className = 'mas-item';
       const rMas = buscarRutaPoster(o);
-      const imgMas = rMas ? '<img src="https://image.tmdb.org/t/p/w185' + rMas + '" alt="" loading="lazy">' : '<div class="ficha-poster-fallback" style="aspect-ratio:2/3;font-size:0.75rem;">' + o.ti + '</div>';
+      const imgMas = rMas ? '<img src="https://image.tmdb.org/t/p/w185' + rMas + '" alt="Póster de ' + o.ti.replace(/"/g, '&quot;') + '" loading="lazy" data-titulo="' + o.ti.replace(/"/g, '&quot;') + '">' : '<div class="ficha-poster-fallback" style="aspect-ratio:2/3;font-size:0.75rem;">' + o.ti + '</div>';
       b.innerHTML = imgMas + '<div class="mas-item-pie"><strong>' + o.ti + '</strong>' + o.a + ' · ★ ' + num(o.v, 1) + '</div>';
       b.addEventListener('click', () => {
         fi.i = k;
@@ -513,6 +491,7 @@
     const cuerpo = $('#sim-tabla tbody'); cuerpo.innerHTML = '';
     if (!(P >= 0) || !(c > 0) || !(m >= 0) || m > 0.45) {
       cuerpo.innerHTML = '<tr><td colspan="5">Ingresa un presupuesto, un costo por registro mayor que cero y una mejora entre 0 y 45 %.</td></tr>';
+      $('#sim-titulo').textContent = 'Revisa los valores ingresados para calcular los escenarios';
       return;
     }
     const base = P / c;
@@ -568,6 +547,19 @@
   }
 
   /* ---------- Botones "Ver datos del gráfico" ---------- */
+  function htmlTabla(t) {
+    return '<div class="tabla-envoltura"><table class="tabla"><thead><tr>' +
+      t.cab.map(c => '<th scope="col">' + c + '</th>').join('') +
+      '</tr></thead><tbody>' +
+      t.filas.map(f => '<tr>' + f.map((v, i) => (i === 0 ? '<th scope="row">' + v + '</th>' : '<td class="num">' + v + '</td>')).join('') + '</tr>').join('') +
+      '</tbody></table></div>';
+  }
+  function refrescarTablas() {              // si una tabla está abierta, se vuelve a dibujar con los datos del filtro actual
+    Object.keys(tablasDatos).forEach(id => {
+      const panel = document.getElementById('datos-' + id);
+      if (panel && !panel.hidden) panel.innerHTML = htmlTabla(tablasDatos[id]);
+    });
+  }
   function iniciarVerDatos() {
     $$('.btn-ver-datos[data-grafico]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -577,11 +569,7 @@
         if (!panel || !t) return;
         const abierto = !panel.hidden;
         if (!abierto) {
-          panel.innerHTML = '<div class="tabla-envoltura"><table class="tabla"><thead><tr>' +
-            t.cab.map(c => '<th scope="col">' + c + '</th>').join('') +
-            '</tr></thead><tbody>' +
-            t.filas.map(f => '<tr>' + f.map((v, i) => (i === 0 ? '<th scope="row">' + v + '</th>' : '<td class="num">' + v + '</td>')).join('') + '</tr>').join('') +
-            '</tbody></table></div>';
+          panel.innerHTML = htmlTabla(t);
         }
         panel.hidden = abierto;
         btn.setAttribute('aria-expanded', String(!abierto));
@@ -646,8 +634,8 @@
     $$('.pasos button').forEach((b, k) => b.addEventListener('click', () => irA(k, true)));
     $('#btn-ant').addEventListener('click', () => irA(st.paso - 1, true));
     $('#btn-sig').addEventListener('click', () => irA(st.paso < PASOS.length - 1 ? st.paso + 1 : 0, true));
-    segmentado('seg-tipo', v => { st.tipo = v; renderEvidencia(); });
-    segmentado('seg-umbral', v => { st.umbral = parseInt(v, 10); renderEvidencia(); });
+    segmentado('seg-tipo', v => { st.tipo = v; renderEvidencia(); refrescarTablas(); });
+    segmentado('seg-umbral', v => { st.umbral = parseInt(v, 10); renderEvidencia(); refrescarTablas(); });
     $$('.tabs [role=tab]').forEach(b => {
       b.addEventListener('click', () => elegirLista(b.dataset.lista));
       b.addEventListener('keydown', e => {

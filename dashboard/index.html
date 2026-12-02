@@ -13,7 +13,7 @@
   .rec-cuerpo { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0; }
   .rec-bloque { background: rgba(255,255,255,0.03); padding: 0.9rem; border-radius: 6px; border-left: 3px solid #8ab4d6; }
   .rec-bloque.accion { border-left-color: #e50914; }
-  .rec-bloque h4 { margin: 0 0 0.4rem 0; font-size: 0.85rem; color: #aaa; text-transform: uppercase; }
+  .rec-bloque h4 { margin: 0 0 0.4rem 0; font-size: 0.85rem; color: #c8c8c8; text-transform: uppercase; }
   .rec-bloque p { margin: 0; font-size: 0.95rem; line-height: 1.45; }
   .grafico-dato-rec { margin-top: 1rem; padding: 1rem; background: #141414; border-radius: 8px; border: 1px solid #2c2c2c; }
 
@@ -26,7 +26,7 @@
   .poster-nota { position: absolute; top: 8px; right: 8px; background: rgba(20,20,20,0.9); color: #ffd166; font-weight: 700; font-size: 0.8rem; padding: 0.2rem 0.45rem; border-radius: 4px; border: 1px solid #444; }
   .poster-info { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
   .poster-titulo { font-weight: 700; font-size: 0.9rem; line-height: 1.25; color: #f5f5f5; }
-  .poster-meta { font-size: 0.78rem; color: #aaa; }
+  .poster-meta { font-size: 0.78rem; color: #c8c8c8; }
 
   /* Botón Ver Datos del Gráfico */
   .barra-ver-datos { display: flex; justify-content: flex-end; margin-top: 0.5rem; }
@@ -100,7 +100,7 @@
   .ficha-cuerpo { padding: 0 1.75rem 1.25rem; }
   .ficha-tabs { display: flex; gap: 1.25rem; border-bottom: 1px solid #2e2e2e; margin-bottom: 1.1rem; }
   .ficha-tabs button {
-    background: none; border: none; border-bottom: 3px solid transparent; color: #aaa;
+    background: none; border: none; border-bottom: 3px solid transparent; color: #c8c8c8;
     font-weight: 700; font-size: 0.92rem; padding: 0.65rem 0.15rem; cursor: pointer;
   }
   .ficha-tabs button[aria-selected="true"] { color: #fff; border-bottom-color: #e50914; }
@@ -108,7 +108,7 @@
   .mosaico { background: #222; border: 1px solid #303030; border-radius: 8px; padding: 0.9rem; }
   .mosaico .mv { font-size: 1.45rem; font-weight: 800; color: #fff; margin-bottom: 0.2rem; }
   .mosaico .me { font-size: 0.82rem; font-weight: 700; color: #ddd; margin-bottom: 0.35rem; }
-  .mosaico .mt { font-size: 0.78rem; line-height: 1.38; color: #aaa; }
+  .mosaico .mt { font-size: 0.78rem; line-height: 1.38; color: #c8c8c8; }
   .ficha-campana {
     background: rgba(229, 9, 20, 0.08); border: 1px solid rgba(229, 9, 20, 0.3);
     border-left: 4px solid #e50914; border-radius: 6px; padding: 0.85rem 1rem;
@@ -224,7 +224,7 @@
       </div>
       <figure class="tarjeta">
         <figcaption class="h-tarjeta" id="t-graf-ctx">Evolución del catálogo por género</figcaption>
-        <p class="sub-graf">% de las películas estrenadas cada año que incluye el género · 2010–2024 · <span id="ctx-n-anio">–</span> películas por año</p>
+        <p class="sub-graf">% de las películas estrenadas cada año que incluye el género · 2010–2024 (2025 se excluye porque el año está incompleto) · <span id="ctx-n-anio">–</span> películas por año</p>
         <div id="g-contexto" class="grafico" role="img" aria-label="Líneas con el porcentaje de películas por año de Drama, Acción y Animación"></div>
         <div class="barra-ver-datos" id="vd-contexto">
           <button type="button" class="btn-ver-datos" data-grafico="g-contexto" aria-expanded="false">📊 Ver datos del gráfico</button>
@@ -244,7 +244,7 @@
         <li><span class="f-et">Fuente 1</span><strong>Películas TMDB</strong><span>archivo CSV · <b id="f-n-pel">–</b> títulos</span></li>
         <li><span class="f-et">Fuente 2</span><strong>Series TMDB</strong><span>archivo CSV · <b id="f-n-ser">–</b> títulos</span></li>
         <li><span class="f-et">Fuente 3</span><strong>API de TMDB</strong><span>pósters de <b id="f-n-pos">–</b> títulos</span></li>
-        <li class="f-proc"><span class="f-et">Integración</span><strong>Notebook y scripts</strong><span>unión por tipo, géneros en español, mínimo de votos, nota ponderada</span></li>
+        <li class="f-proc"><span class="f-et">Integración</span><strong>Notebook y scripts</strong><span>unión por tipo, géneros en español y mínimo de votos</span></li>
         <li class="f-fin"><span class="f-et">Resultado</span><strong>Catálogo único</strong><span><b id="f-n-tot">–</b> títulos · 2010–2025</span></li>
       </ol>
       <p class="nota-peq">Llave de unión: el identificador de TMDB de cada título y su tipo (película o serie). El dashboard muestra primero lo que responde la pregunta de Marketing; el detalle queda en «Ver datos del gráfico».</p>
@@ -296,7 +296,7 @@
       <div class="kpi"><div class="etq">Atención mínima de la regla</div><div class="val" id="k-aten">–</div><div class="cap">mediana del catálogo (≥ 9 votos)</div></div>
     </section>
     <figure class="tarjeta">
-      <figcaption class="h-tarjeta" id="t-graf-seg">% de apuestas seguras por género</figcaption>
+      <figcaption class="h-tarjeta" id="t-graf-seg">En películas con ≥ 72 votos, Animación es el género con más apuestas seguras</figcaption>
       <p class="sub-graf" id="sub-graf-seg"></p>
       <div id="g-segura" class="grafico alto" role="img" aria-label="Barras horizontales con el porcentaje de películas de cada género que son apuesta segura; Animación en rojo y primera"></div>
       <div class="barra-ver-datos">
@@ -307,7 +307,7 @@
       <details class="porque"><summary>¿Por qué este gráfico?</summary>
         <p><strong>Barras horizontales ordenadas</strong>: la pregunta es «¿qué género tiene más títulos que sirven para una campaña?», es decir, comparar una sola medida entre muchas categorías. La longitud de una barra es lo que el ojo compara con más precisión, y en horizontal los nombres de los géneros se leen sin girar la cabeza. El orden de mayor a menor deja el ranking a la vista.</p>
         <p><strong>Un porcentaje y no un conteo</strong>: Drama tiene muchas más películas que Animación; contar apuestas seguras premiaría al género más grande. El porcentaje compara la probabilidad de acertar al elegir un título de cada género.</p>
-        <p><strong>Color con significado</strong>: rojo solo para Animación, gris para el resto y una línea punteada con el promedio del catálogo. Cada barra lleva su valor escrito, así que el color nunca es la única pista.</p>
+        <p><strong>Color con significado</strong>: rojo solo para Animación, gris para el resto y una línea punteada con la referencia global del catálogo. Cada barra lleva su valor escrito, así que el color nunca es la única pista.</p>
         <p><strong>Descartamos</strong> un gráfico de torta (los porcentajes no suman 100 % porque una película tiene varios géneros) y un mapa de calor (obliga a leer colores para comparar valores).</p>
       </details>
     </figure>
@@ -324,6 +324,7 @@
       <details class="porque"><summary>¿Por qué este gráfico?</summary>
         <p><strong>Gráfico de dispersión</strong>: la pregunta pide mirar dos variables a la vez (atención y nota), y la posición en dos ejes es la forma más precisa de comparar valores numéricos. Cada punto es un género.</p>
         <p><strong>Líneas de referencia</strong>: la nota media y la atención mediana del catálogo dividen el gráfico en cuatro zonas. La zona superior derecha (más atención y mejor nota) es la que buscamos para captar.</p>
+        <p><strong>Dos medianas, a propósito</strong>: la línea vertical de este gráfico es la mediana de las películas que deja el filtro de votos activo (por eso cambia al moverlo), para comparar cada género con sus pares. La regla de apuesta segura del gráfico de barras, en cambio, usa siempre la misma mediana del catálogo (películas con ≥ 9 votos, 11,1), para que al probar otros mínimos de votos la meta no se mueva.</p>
         <p><strong>Color y etiquetas</strong>: los géneros de la decisión llevan color (rojo Animación, azul Acción y Drama) y su nombre escrito junto al punto. El resto queda en gris como contexto; su nombre aparece al pasar el cursor.</p>
         <p><strong>Mediana para la atención</strong>: unos pocos títulos virales tienen popularidad altísima y arrastrarían un promedio; la mediana representa mejor al título típico.</p>
       </details>
