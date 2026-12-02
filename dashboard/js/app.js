@@ -48,7 +48,7 @@
   /* ---------- Tráiler ---------- */
   function renderTrailer() {
     const k = C.kpis(D, filtro('Película', 9));
-    $('#tr-titulos').textContent = num(k.n);
+    $('#tr-titulos').textContent = num(regla('Película', 72).total.n);
     const r = regla('Película', 72), an = r.genes.find(g => g.nombre === 'Animación');
     $('#tr-seg-an').textContent = pct(an.pct, 0);
     $('#tr-seg-cat').textContent = pct(r.total.pct, 0);
@@ -77,7 +77,7 @@
     const ev = evolucion(), anios = ev.anios, n = anios.length;
     const lineas = ['Drama', 'Acción', 'Animación'].map(nm => ({
       type: 'scatter', mode: 'lines+markers', name: nm, x: anios, y: ev.pct[nm],
-      line: { color: DESTACADOS[nm], width: nm === 'Animación' ? 4 : 2.5 }, marker: { size: nm === 'Animación' ? 7 : 5 },
+      line: { color: DESTACADOS[nm], width: nm === 'Animación' ? 4 : 2.5, dash: nm === 'Acción' ? 'dash' : 'solid' }, marker: { size: nm === 'Animación' ? 7 : 5 },
       hovertemplate: nm + ' · %{x}: %{y:.1f} % de las películas<extra></extra>',
     }));
     dibujar('g-contexto', lineas, {
@@ -140,6 +140,7 @@
     const q = C.cuadrante(D, filtro('Película', 72), 30), qa = q.genes.find(x => x.nombre === 'Animación');
     $('#h-nota-an').textContent = num(qa.nota, 2);
     $('#h-nota-cat').textContent = num(q.notaGlobal, 2);
+    $('#h-nota-n').textContent = 'Animación (n = ' + num(qa.n) + ') vs. todo el catálogo (n = ' + num(C.kpis(D, filtro('Película', 72)).n) + ')';
     $('#h-mensaje').innerHTML = 'Si Marketing elige al azar una película de <span class="m-rojo">Animación</span>, casi la mitad de las veces es una apuesta segura; en el catálogo, menos de 2 de cada 10. ' +
       'El segundo género, ' + seg.nombre + ', llega al ' + pct(seg.pct, 0) + '. Además, Animación es solo el ' + pct(pCat, 0) + ' del catálogo pero el ' + pct(tp.an / tp.n * 100, 0) + ' del top 50: <strong>es el género con más títulos listos para una campaña</strong>.';
     $('#h-base').textContent = 'Base: ' + num(r.total.n) + ' películas con al menos 72 votos (' + num(an.n) + ' de Animación, ' + num(an.ok) + ' de ellas son apuesta segura; ' + num(r.total.ok) + ' en todo el catálogo). Top 50 = las 50 películas con mayor popularidad en TMDB.';
@@ -166,11 +167,11 @@
     const zonaBuena = g => g.pop >= xg && g.nota >= yg;
     const otros = q.genes.filter(g => !DESTACADOS[g.nombre]);
     const hover = '<b>%{text}</b><br>Atención mediana: %{x:.1f}<br>Nota media: %{y:.2f}<br>%{customdata} títulos<extra></extra>';
-    const traza = (gs, color, conTexto, tam) => ({
+    const traza = (gs, color, conTexto, tam, simbolo) => ({
       type: 'scatter', mode: conTexto ? 'markers+text' : 'markers', x: gs.map(g => g.pop), y: gs.map(g => g.nota),
       text: gs.map(g => g.nombre), customdata: gs.map(g => num(g.n)), hovertemplate: hover,
       textposition: gs.map(g => posEtiqueta(g.nombre)), textfont: { color: color === COLOR.gris ? COLOR.grisTxt : color, size: color === COLOR.gris ? 13 : 15 },
-      marker: { size: tam, color, line: { color: '#141414', width: 1.5 } }, cliponaxis: false, showlegend: false,
+      marker: { size: tam, color, symbol: simbolo || 'circle', line: { color: '#141414', width: 1.5 } }, cliponaxis: false, showlegend: false,
     });
     const des = q.genes.filter(g => DESTACADOS[g.nombre]);
     const xs = q.genes.map(g => g.pop), ys = q.genes.map(g => g.nota);
@@ -179,7 +180,7 @@
     dibujar('g-evidencia', [
       traza(otros.filter(g => !zonaBuena(g) && g.nombre !== 'Documental'), COLOR.gris, false, 11),
       traza(otros.filter(g => zonaBuena(g) || g.nombre === 'Documental'), COLOR.gris, true, 11),
-      ...des.map(g => traza([g], DESTACADOS[g.nombre], true, 17)),
+      ...des.map(g => traza([g], DESTACADOS[g.nombre], true, 17, g.nombre === 'Acción' ? 'diamond' : 'circle')),
     ], {
       margin: { l: 70, r: 30, t: 20, b: 60 }, height: 470, hovermode: 'closest',
       xaxis: { title: { text: 'Atención mediana (popularidad) →  más público', font: { size: 13, color: COLOR.texto2 } }, gridcolor: COLOR.grid, zeroline: false, range: [xr[0] - px, xr[1] + px] },
@@ -215,8 +216,9 @@
   function renderSegura(esPeli) {
     const r = regla(st.tipo, st.umbral), gs = r.genes.slice().reverse();
     const an = r.genes.find(g => g.nombre === 'Animación'), pos = r.genes.indexOf(an) + 1, lider = r.genes[0];
-    $('#k-seg').textContent = pct(r.total.pct, 0);
-    $('#k-seg-an').textContent = an ? pct(an.pct, 0) : '–';
+    $('#k-seg').textContent = pct(r.total.pct, 1);
+    $('#k-seg-an').textContent = an ? pct(an.pct, 1) : '–';
+    $('#k-n-etq').textContent = (esPeli ? 'Películas' : 'Series') + ' en la base (≥ ' + st.umbral + ' votos)';
     $('#k-seg-an-cap').textContent = an ? (pos === 1 ? 'primer lugar entre ' + r.genes.length + ' géneros' : 'puesto ' + pos + ' de ' + r.genes.length) : '';
     $('#k-aten').textContent = num(r.med, 1);
     const tipoTxt = esPeli ? 'películas' : 'series';
@@ -230,16 +232,16 @@
     dibujar('g-segura', [{
       type: 'bar', orientation: 'h', y: gs.map(g => g.nombre), x: gs.map(g => g.pct),
       marker: { color: gs.map(g => g.nombre === 'Animación' ? COLOR.rojo : COLOR.gris) },
-      text: gs.map(g => pct(g.pct, 0)), textposition: 'outside', cliponaxis: false,
-      textfont: { color: gs.map(g => g.nombre === 'Animación' ? '#ff6a71' : COLOR.texto2), size: 13 },
-      customdata: gs.map(g => num(g.ok) + ' de ' + num(g.n)),
-      hovertemplate: '<b>%{y}</b><br>Apuestas seguras: %{text}<br>%{customdata} títulos<extra></extra>',
+      textposition: 'none',
+      customdata: gs.map(g => [pct(g.pct, 1), num(g.ok) + ' de ' + num(g.n)]),
+      hovertemplate: '<b>%{y}</b><br>Apuestas seguras: %{customdata[0]}<br>%{customdata[1]} títulos<extra></extra>',
     }], {
-      height: Math.max(460, gs.length * 24 + 100), margin: { l: 130, r: 50, t: 30, b: 60 }, showlegend: false, bargap: 0.25,
-      xaxis: { range: [0, Math.max(...gs.map(g => g.pct)) * 1.15], ticksuffix: ' %', gridcolor: COLOR.grid, zeroline: false, title: { text: (st.tipo === 'Película' ? 'Películas' : 'Series') + ' del género que son apuesta segura (%)', font: { size: 13, color: COLOR.texto2 } } },
+      height: Math.max(460, gs.length * 24 + 100), margin: { l: 130, r: 70, t: 30, b: 60 }, showlegend: false, bargap: 0.25,
+      xaxis: { range: [0, Math.max(...gs.map(g => g.pct)) * 1.05], ticksuffix: ' %', gridcolor: COLOR.grid, zeroline: false, title: { text: (st.tipo === 'Película' ? 'Películas' : 'Series') + ' del género que son apuesta segura (%)', font: { size: 13, color: COLOR.texto2 } } },
       yaxis: { automargin: true, tickfont: { size: 13 } },
-      shapes: [{ type: 'line', xref: 'x', yref: 'paper', x0: r.total.pct, x1: r.total.pct, y0: 0, y1: 1, line: { color: '#bbb', width: 1.5, dash: 'dash' } }],
-      annotations: [{ xref: 'x', yref: 'paper', x: r.total.pct, y: 1, yanchor: 'bottom', xanchor: 'left', showarrow: false, text: ' catálogo ' + pct(r.total.pct, 0), font: { color: COLOR.texto2, size: 12 } }],
+      shapes: [{ type: 'line', xref: 'x', yref: 'paper', layer: 'below', x0: r.total.pct, x1: r.total.pct, y0: 0, y1: 1, line: { color: '#bbb', width: 1.5, dash: 'dash' } }],
+      annotations: [{ xref: 'x', yref: 'paper', x: r.total.pct, y: 1, yanchor: 'bottom', xanchor: 'left', showarrow: false, text: ' referencia del catálogo ' + pct(r.total.pct, 1), font: { color: COLOR.texto2, size: 12 } }]
+        .concat(gs.map(g => ({ xref: 'paper', yref: 'y', x: 1.01, y: g.nombre, xanchor: 'left', showarrow: false, text: pct(g.pct, 0), font: { color: g.nombre === 'Animación' ? '#ff6a71' : COLOR.texto2, size: 13 } }))),
     });
     tablasDatos['g-segura'] = {
       cab: ['Género', 'Títulos', 'Apuestas seguras', '% del género'],
@@ -407,7 +409,9 @@
     }
 
     // Sinopsis
-    $('#ficha-sinopsis').textContent = t.d || 'Este título destaca en el catálogo de StreamView por su calificación de audiencia (' + num(t.v, 1) + '/10 con ' + num(t.c) + ' votos). Consulta la ficha oficial en TMDB para leer su sinopsis completa.';
+    $('#ficha-sinopsis').textContent = t.d || '';
+    $('#ficha-sinopsis').hidden = !t.d;
+    const media72 = C.cuadrante(D, filtro('Película', 72), 30).notaGlobal, dif72 = t.v - media72;
 
     // Pestaña 1: Por qué es una buena apuesta
     const por = $('#fp-por');
@@ -415,7 +419,7 @@
     const fila = document.createElement('div');
     fila.className = 'mosaicos';
     fila.appendChild(mosaico(cumple ? 'Sí' : 'No', 'Cumple la regla', 'Atención ≥ ' + num(med, 1) + ', nota ≥ 7 y al menos 72 votos.'));
-    fila.appendChild(mosaico('★ ' + num(t.v, 1), 'Nota de la audiencia', (difNota >= 0 ? '+' : '') + num(difNota, 1) + ' puntos sobre la media de películas (' + num(T.nota_media, 2) + ').'));
+    fila.appendChild(mosaico('★ ' + num(t.v, 1), 'Nota de la audiencia', (dif72 >= 0 ? '+' : '') + num(dif72, 1) + ' puntos sobre la media de películas con ≥ 72 votos (' + num(media72, 2) + ').'));
     fila.appendChild(mosaico(num(t.p, 1), 'Atención del público', num(veces, veces < 10 ? 1 : 0) + ' veces la mediana del catálogo (' + num(med, 1) + ').'));
     fila.appendChild(mosaico(num(t.c), 'Votos', 'Más de 72: la nota es confiable.'));
     por.appendChild(fila);
@@ -427,27 +431,29 @@
       : 'es una de las 10 películas del piloto. Confirmar derechos por país antes de producir la pieza (R2).');
     por.appendChild(pCamp);
 
-    // Pestaña 2: Más como esta
+    // Pestaña 2: reemplazos posibles (si el título no tiene derechos en algún país)
     const mas = $('#fp-mas');
     mas.innerHTML = '';
+    const cand = candidatos(), enPiloto = cand.slice(0, 10).some(x => x.k === t.k);
+    const pool = enPiloto ? cand.slice(10, 20) : cand.slice(0, 10).filter(x => x.k !== t.k);
+    const gs = (t.g || '').split(', ').filter(x => x && x !== 'Animación');
+    const comunes = o => (o.g || '').split(', ').filter(x => gs.indexOf(x) >= 0);
+    const reemplazos = pool.map(o => ({ o, c: comunes(o) })).sort((a, b) => b.c.length - a.c.length || b.o.p - a.o.p).slice(0, 4);
+    const intro = document.createElement('p');
+    intro.className = 'nota-peq';
+    intro.textContent = enPiloto
+      ? 'Si esta película no tiene derechos en algún país, estos títulos de la reserva cumplen la regla y comparten más géneros con ella:'
+      : 'Esta película es de la reserva. Reemplazaría a títulos del piloto con géneros parecidos:';
+    mas.appendChild(intro);
     const gridMas = document.createElement('div');
     gridMas.className = 'mas-grid';
-    fi.lista.forEach((o, k) => {
-      if (k === fi.i) return;
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'mas-item';
+    reemplazos.forEach(({ o, c }) => {
+      const d = document.createElement('div');
+      d.className = 'mas-item';
       const rMas = buscarRutaPoster(o);
       const imgMas = rMas ? '<img src="https://image.tmdb.org/t/p/w185' + rMas + '" alt="Póster de ' + o.ti.replace(/"/g, '&quot;') + '" loading="lazy" data-titulo="' + o.ti.replace(/"/g, '&quot;') + '">' : '<div class="ficha-poster-fallback" style="aspect-ratio:2/3;font-size:0.75rem;">' + o.ti + '</div>';
-      b.innerHTML = imgMas + '<div class="mas-item-pie"><strong>' + o.ti + '</strong>' + o.a + ' · ★ ' + num(o.v, 1) + '</div>';
-      b.addEventListener('click', () => {
-        fi.i = k;
-        fi.tab = 'por';
-        renderFicha();
-        const dlg = $('#dlg-ficha');
-        if (dlg) dlg.scrollTop = 0;
-      });
-      gridMas.appendChild(b);
+      d.innerHTML = imgMas + '<div class="mas-item-pie"><strong>' + o.ti + '</strong>' + o.a + ' · ★ ' + num(o.v, 1) + (c.length ? '<br>En común: ' + c.join(', ') : '') + '</div>';
+      gridMas.appendChild(d);
     });
     mas.appendChild(gridMas);
 
@@ -532,13 +538,13 @@
     const inv = filas.slice().reverse();
     dibujar('g-familiar', [{
       type: 'bar', orientation: 'h', y: inv.map(r => r[0]), x: inv.map(r => r[1].pct), marker: { color: inv.map(r => r[2]) },
-      text: inv.map(r => pct(r[1].pct, 0)), textposition: 'outside', cliponaxis: false,
+      text: inv.map(r => pct(r[1].pct, 0) + ' · n = ' + num(r[1].n)), textposition: 'outside', cliponaxis: false,
       textfont: { color: inv.map(r => r[2] === COLOR.rojo ? '#ff6a71' : COLOR.texto2), size: 13 },
       customdata: inv.map(r => num(r[1].ok) + ' de ' + num(r[1].n)),
-      hovertemplate: '<b>%{y}</b>: %{text} (%{customdata})<extra></extra>',
+      hovertemplate: '<b>%{y}</b><br>Apuestas seguras: %{x:.1f} %<br>%{customdata} películas<extra></extra>',
     }], {
       height: 240, margin: { l: 175, r: 50, t: 10, b: 35 }, showlegend: false, bargap: 0.3,
-      xaxis: { range: [0, 65], ticksuffix: ' %', gridcolor: COLOR.grid, zeroline: false }, yaxis: { automargin: true, tickfont: { size: 13 } },
+      xaxis: { range: [0, 80], ticksuffix: ' %', gridcolor: COLOR.grid, zeroline: false }, yaxis: { automargin: true, tickfont: { size: 13 } },
     });
     tablasDatos['g-familiar'] = { cab: ['Grupo', 'Películas', 'Apuestas seguras', '%'], filas: filas.map(r => [r[0], num(r[1].n), num(r[1].ok), num(r[1].pct, 1) + ' %']) };
     $('#t-graf-fam').textContent = '¿La ventaja viene de lo infantil? No: Animación sin contenido familiar tiene aún más apuestas seguras (' + pct(filas[0][1].pct, 0) + ')';

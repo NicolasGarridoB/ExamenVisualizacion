@@ -18,7 +18,7 @@
   .grafico-dato-rec { margin-top: 1rem; padding: 1rem; background: #141414; border-radius: 8px; border: 1px solid #2c2c2c; }
 
   /* Grilla de Pósters API */
-  .posters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .posters-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 1rem; }
   .poster-card { background: #181818; border: 1px solid #2d2d2d; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, border-color 0.2s ease; }
   .poster-card:hover { transform: translateY(-4px); border-color: #e50914; }
   .poster-img-wrap { position: relative; aspect-ratio: 2/3; background: #222; overflow: hidden; }
@@ -128,6 +128,9 @@
     padding: 0.9rem 1.75rem; background: #141414; border-top: 1px solid #2a2a2a;
   }
 
+  .h-sub { font-size: 1rem; margin: 1rem 0 .4rem; }
+  .lista-lim { margin: 0; padding-left: 1.2rem; font-size: .92rem; line-height: 1.5; }
+  .lista-lim li { margin-bottom: .35rem; }
   .regla { background: rgba(229, 9, 20, .08); border-left: 3px solid #e50914; border-radius: 6px; padding: .7rem 1rem; margin: 0 0 1rem; font-size: 15px; line-height: 1.45; }
   .rec-unica { margin-bottom: 1.25rem; }
   .kpis { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
@@ -150,7 +153,7 @@
   .m-ylab { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; color: var(--texto2); text-align: center; font-weight: 700; }
   .m-grid { display: grid; grid-template-columns: 46px repeat(3, 1fr); grid-auto-rows: minmax(64px, auto); gap: 3px; }
   .m-grid .c { border-radius: 4px; padding: 6px; display: flex; flex-wrap: wrap; gap: 4px; align-content: center; justify-content: center; }
-  .c-c { background: rgba(229, 9, 20, .22); } .c-w { background: rgba(255, 184, 77, .16); } .c-g { background: rgba(120, 200, 140, .12); }
+  .c-c { background: rgba(229, 9, 20, .38); } .c-w { background: rgba(229, 9, 20, .14); } .c-g { background: rgba(255, 255, 255, .05); }
   .m-rl, .m-cl { font-size: 12px; color: var(--texto2); display: flex; align-items: center; justify-content: center; }
   .m-grid > div:nth-last-child(-n+4) { min-height: 0; }
   .m-xlab { grid-column: 2; text-align: center; font-size: 12px; color: var(--texto2); font-weight: 700; }
@@ -158,6 +161,7 @@
   .chip.fuerte { border-color: var(--rojo); background: rgba(229, 9, 20, .35); }
   .riesgos-tabla th, .riesgos-tabla td { font-size: 13px; }
   .riesgos-tabla tbody th { width: 30%; }
+  @media (max-width: 900px) { .posters-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 980px) { .flujo { grid-template-columns: 1fr; gap: 10px; } .flujo li::after { display: none; } .riesgos-layout { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -190,7 +194,7 @@
       <h1 id="t-trailer">Spoiler: para la próxima campaña, <span class="m-rojo">10 películas de Animación</span> son la apuesta más segura del catálogo.</h1>
       <p class="hero-sub">Un Decision Brief en 5 escenas para la Gerencia de Marketing: <strong>¿qué contenidos priorizar en las próximas campañas promocionales?</strong></p>
       <div class="hero-cifras">
-        <div><div class="val" id="tr-titulos">–</div><div class="etq">películas analizadas (≥ 9 votos)</div></div>
+        <div><div class="val" id="tr-titulos">–</div><div class="etq">películas con nota confiable (≥ 72 votos), la base de la regla</div></div>
         <div><div class="val m-rojo" id="tr-seg-an">–</div><div class="etq">de las películas de Animación son una apuesta segura</div></div>
         <div><div class="val" id="tr-seg-cat">–</div><div class="etq">en todo el catálogo de películas</div></div>
       </div>
@@ -212,11 +216,11 @@
         </ul>
         <div class="nota-estrategica">
           <strong>¿Por qué el foco en películas?</strong><br>
-          El catálogo tiene casi tantas series como películas (<span id="ctx-n-ser">–</span> y <span id="ctx-n-pel">–</span>), pero las películas tienen <strong>más del doble de títulos con nota confiable</strong> (<span id="ctx-v-pel">–</span> vs. <span id="ctx-v-ser">–</span>) y en series no aparece un género ganador claro (Escena 3). Por eso la recomendación se apoya en películas.<br>
+          El catálogo tiene casi tantas series como películas (<span id="ctx-n-ser">–</span> y <span id="ctx-n-pel">–</span>), pero las películas tienen <strong>más del doble de títulos con al menos 9 votos</strong> (<span id="ctx-v-pel">–</span> vs. <span id="ctx-v-ser">–</span>) y en series no aparece un género ganador claro (Escena 3). Por eso la recomendación se apoya en películas.<br>
           <strong>Qué no medimos:</strong> no hay datos de usuarios, reproducciones ni suscripciones. Por eso no prometemos impacto en retención ni engagement; el impacto se mide con un piloto (Escena 5).
         </div>
         <div class="cifras">
-          <div><div class="val" id="c-titulos">–</div><div class="etq">películas con nota confiable (≥ 9 votos)</div></div>
+          <div><div class="val" id="c-titulos">–</div><div class="etq">películas con al menos 9 votos (descripción del catálogo)</div></div>
           <div><div class="val" id="c-nota">–</div><div class="etq">nota media de la audiencia (0 a 10)</div></div>
           <div><div class="val" id="c-aten">–</div><div class="etq">atención mediana (popularidad TMDB)</div></div>
         </div>
@@ -265,7 +269,7 @@
         <div class="cap">Animación en el top 50 vs. en todo el catálogo</div></div>
       <div class="tarjeta"><div class="etq">Nota media (películas con ≥ 72 votos)</div>
         <div class="comparar"><span class="m-rojo val" id="h-nota-an">–</span><span class="vs">vs.</span><span class="val chica" id="h-nota-cat">–</span></div>
-        <div class="cap">Animación vs. todo el catálogo</div></div>
+        <div class="cap" id="h-nota-n">Animación vs. todo el catálogo</div></div>
     </div>
     <p class="mensaje" id="h-mensaje"></p>
     <p class="nota-peq" id="h-base"></p>
@@ -290,7 +294,7 @@
       <p class="nota-peq filtro-ayuda">La regla usa ≥ 72 votos. Baja el mínimo para comprobar que Animación sigue primera aunque cambie la exigencia.</p>
     </div>
     <section class="kpis" aria-label="Indicadores clave del formato elegido">
-      <div class="kpi"><div class="etq">Títulos con nota confiable</div><div class="val" id="k-n">–</div><div class="cap">base de cada cálculo</div></div>
+      <div class="kpi"><div class="etq" id="k-n-etq">Películas en la base (≥ 72 votos)</div><div class="val" id="k-n">–</div><div class="cap">base de cada cálculo</div></div>
       <div class="kpi"><div class="etq">Apuestas seguras del catálogo</div><div class="val" id="k-seg">–</div><div class="cap">línea de referencia del gráfico</div></div>
       <div class="kpi"><div class="etq">Apuestas seguras en Animación</div><div class="val m-rojo" id="k-seg-an">–</div><div class="cap" id="k-seg-an-cap">–</div></div>
       <div class="kpi"><div class="etq">Atención mínima de la regla</div><div class="val" id="k-aten">–</div><div class="cap">mediana del catálogo (≥ 9 votos)</div></div>
@@ -409,7 +413,7 @@
       </section>
       <section class="tarjeta" aria-labelledby="t-valor">
         <h2 class="h-tarjeta" id="t-valor"><span class="ic ok" aria-hidden="true">✓</span> Qué le aporta este dashboard a Marketing</h2>
-        <p>Comparamos cuatro formas de entregar esta información. El dashboard narrativo es la única que reúne las cinco ventajas:</p>
+        <p>Comparamos cuatro formas de entregar esta información. El dashboard narrativo cumple más necesidades, pero no todas por completo:</p>
         <div class="tabla-envoltura"><table class="tabla comparacion">
           <caption class="solo-lectores">Comparación de alternativas de entrega</caption>
           <thead><tr><th scope="col">Ventaja</th><th scope="col">Informe estático</th><th scope="col">Planilla</th><th scope="col">Dashboard con muchos filtros</th><th scope="col">Este dashboard</th></tr></thead>
@@ -418,21 +422,29 @@
             <tr><th scope="row">Comprobar el hallazgo (filtro de votos, ver datos)</th><td>No</td><td>Sí</td><td>Sí</td><td><strong>Sí</strong></td></tr>
             <tr><th scope="row">Lista concreta de títulos para las piezas</th><td>Parcial</td><td>Sí</td><td>Parcial</td><td><strong>Sí</strong></td></tr>
             <tr><th scope="row">Simular con cifras propias</th><td>No</td><td>Sí</td><td>No</td><td><strong>Sí</strong></td></tr>
-            <tr><th scope="row">Reutilizable cada campaña, sin licencias</th><td>No</td><td>Sí</td><td>Depende</td><td><strong>Sí</strong></td></tr>
+            <tr><th scope="row">Reutilizable cada campaña, sin licencias</th><td>No</td><td>Sí</td><td>Depende</td><td><strong>Parcial</strong>: los datos se actualizan a mano</td></tr>
+            <tr><th scope="row">Recomendación para series</th><td>No</td><td>No</td><td>No</td><td><strong>No</strong>: en series ningún género lidera</td></tr>
           </tbody></table></div>
         <p class="nota-peq">«Dashboard con muchos filtros» corresponde a nuestra versión anterior: mostraba mucho, pero el usuario se perdía y el mensaje se diluía.</p>
+        <h3 class="h-sub">Limitaciones de este dashboard y próxima versión</h3>
+        <ul class="lista-lim">
+          <li><strong>Es una foto fija de TMDB:</strong> la popularidad cambia a diario y el dashboard no se actualiza solo; hay que volver a correr los scripts antes de cada campaña.</li>
+          <li><strong>Los umbrales los fijó el equipo</strong> (72 votos, nota 7). Por eso el filtro permite probar otros, pero no se pueden elegir libremente.</li>
+          <li><strong>No recomienda nada para series</strong> ni separa por país.</li>
+          <li><strong>Próxima versión:</strong> conectar los datos internos de conversión del piloto, filtrar por país y actualizar la lista de forma automática cada mes.</li>
+        </ul>
       </section>
     </div>
 
     <section class="tarjeta" aria-labelledby="t-riesgos">
       <h2 class="h-tarjeta" id="t-riesgos"><span class="ic riesgo" aria-hidden="true">!</span> Las debilidades de la recomendación, cada una con el dato que la muestra</h2>
-      <p>Aquí no van opiniones: cada riesgo sale de los datos o de lo que los datos no tienen. Para cada uno decimos cómo lo prevenimos, qué señal lo avisa durante el piloto y qué hacemos si ocurre. Probabilidad e impacto son una evaluación del equipo; los dos primeros son los que hay que vigilar.</p>
+      <p>Aquí no van opiniones: cada riesgo sale de los datos o de lo que los datos no tienen. Para cada uno decimos cómo lo prevenimos, qué señal lo avisa durante el piloto y qué hacemos si ocurre. Probabilidad e impacto son una evaluación del equipo. R1 y R2 son los primeros a vigilar porque su impacto es alto; R3 es el más probable, pero su impacto es medio. El rojo más intenso marca la zona de mayor riesgo.</p>
       <div class="riesgos-layout">
         <div class="matriz" role="img" aria-label="Matriz de riesgos: R1 y R2 con probabilidad media e impacto alto; R3 con probabilidad alta e impacto medio; R4 y R5 con probabilidad media e impacto medio">
           <div class="m-ylab" aria-hidden="true">Impacto</div>
           <div class="m-grid" aria-hidden="true">
             <div class="m-rl">Alto</div><div class="c c-w"></div><div class="c c-c"><span class="chip fuerte">R1</span><span class="chip fuerte">R2</span></div><div class="c c-c"></div>
-            <div class="m-rl">Medio</div><div class="c c-g"></div><div class="c c-w"><span class="chip">R4</span><span class="chip">R5</span></div><div class="c c-c"><span class="chip">R3</span></div>
+            <div class="m-rl">Medio</div><div class="c c-g"></div><div class="c c-w"><span class="chip">R4</span><span class="chip">R5</span></div><div class="c c-w"><span class="chip">R3</span></div>
             <div class="m-rl">Bajo</div><div class="c c-g"></div><div class="c c-g"></div><div class="c c-w"></div>
             <div></div><div class="m-cl">Baja</div><div class="m-cl">Media</div><div class="m-cl">Alta</div>
           </div>
@@ -493,7 +505,7 @@
   <div class="ficha-cuerpo">
     <div class="ficha-tabs" role="tablist" aria-label="Información del título">
       <button type="button" role="tab" data-ftab="por" aria-selected="true">Por qué es una buena apuesta</button>
-      <button type="button" role="tab" data-ftab="mas" aria-selected="false" tabindex="-1">Más como esta</button>
+      <button type="button" role="tab" data-ftab="mas" aria-selected="false" tabindex="-1">Reemplazos posibles</button>
     </div>
     <div id="fp-por"></div>
     <div id="fp-mas" hidden></div>
