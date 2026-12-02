@@ -14,7 +14,7 @@ Respondemos con un dashboard que sigue el Decision Brief: Contexto → Hallazgo 
 
 ## Dashboard
 
-- En línea: https://coruscating-pika-b2e87a.netlify.app
+- En línea: https://fabulous-starship-e4249c.netlify.app
 - Sin internet: abrir `dashboard/index.html` con doble clic. Los datos vienen precalculados en `dashboard/datos/`, así que no necesita servidor.
 
 ## Estructura
