@@ -7,113 +7,212 @@
   @page { size: 210mm 297mm; margin: 0; }
   :root { --fondo:#141414; --tarjeta:#1f1f1f; --borde:#333; --texto:#f5f5f1; --texto2:#b8b8b8; --rojo:#e50914; --rojo-txt:#ff6a71; --azul:#8ab4d6; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Inter, Roboto, "Segoe UI", Arial, sans-serif; }
-  .hoja { width: 210mm; height: 297mm; padding: 9mm 12mm 7mm; display: flex; flex-direction: column; gap: 1.6mm; overflow: hidden; font-size: 9pt; }
-  .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--borde); padding-bottom: 3mm; }
+  html, body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Inter, Roboto, "Segoe UI", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hoja { width: 210mm; height: 297mm; padding: 7mm 11mm 6mm; display: flex; flex-direction: column; gap: 2.6mm; overflow: hidden; font-size: 9pt; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--borde); padding-bottom: 1.8mm; }
   .logo { color: var(--rojo); font-weight: 800; letter-spacing: .16em; font-size: 15pt; }
   .top span { color: var(--texto2); font-size: 9pt; }
-  .eti { display: inline-block; background: var(--rojo); color: #fff; font-weight: 800; letter-spacing: .18em; font-size: 8pt; padding: 1mm 3mm; border-radius: 1mm; }
-  h1 { font-size: 16.5pt; line-height: 1.1; margin: 2mm 0 1.5mm; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1fr 40mm; gap: 6mm; align-items: center; }
+  h1 { font-size: 18pt; line-height: 1.08; margin: 0 0 2.5mm; }
   h1 em { font-style: normal; color: var(--rojo-txt); }
-  .sub { color: var(--texto2); font-size: 9.5pt; margin: 0; }
+  .sub { color: var(--texto2); font-size: 9pt; margin: 0 0 2mm; }
   .sub b { color: var(--texto); }
-  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
-  .kpi { background: var(--tarjeta); border: 1px solid var(--borde); border-top: 3px solid var(--rojo); border-radius: 2mm; padding: 2.5mm 3.5mm; }
-  .kpi .v { font-size: 19pt; font-weight: 800; line-height: 1; color: var(--rojo-txt); }
-  .kpi .v small { font-size: 12pt; color: var(--texto2); font-weight: 600; }
-  .kpi .e { font-size: 8.8pt; color: var(--texto2); margin-top: 1.5mm; }
-  .kpi .e b { color: var(--texto); }
-  .bloque { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 2mm; padding: 2.4mm 4mm; }
-  h2 { font-size: 11pt; margin: 0 0 2.5mm; }
-  .nota { font-size: 8.5pt; color: var(--texto2); margin: 1.5mm 0 0; }
-  .dos { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4mm; }
-  .lista10 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5mm 3mm; font-size: 8.6pt; color: #ddd; margin: 1.5mm 0 0; padding: 0; list-style: none; counter-reset: n; }
-  .lista10 li { counter-increment: n; margin: 0; }
-  .lista10 li::before { content: counter(n) ". "; color: var(--rojo-txt); font-weight: 700; }
-  .regla { font-size: 9pt; color: #ddd; background: rgba(229,9,20,.1); border-left: 3px solid var(--rojo); padding: 2mm 3mm; border-radius: 1.5mm; margin-top: 2mm; }
+  .regla { font-size: 8.5pt; color: #ddd; background: rgba(229,9,20,.1); border-left: 3px solid var(--rojo); padding: 2mm 3mm; border-radius: 1.5mm; }
   .regla b { color: #fff; }
-  .acciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
-  .acc { background: var(--tarjeta); border: 1px solid var(--borde); border-left: 3px solid var(--azul); border-radius: 2mm; padding: 3mm 3.5mm; font-size: 8.8pt; }
-  .acc.principal { border-left-color: var(--rojo); }
-  .acc .n { font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; color: var(--texto2); font-weight: 700; }
-  .acc h3 { font-size: 11.5pt; margin: 1mm 0 1.5mm; }
-  .acc p { margin: 0 0 1.2mm; color: #ddd; line-height: 1.3; }
-  .acc .meta { color: var(--texto); font-weight: 600; }
-  .imp { display: flex; align-items: center; gap: 4mm; }
-  .imp .num { font-size: 19pt; font-weight: 800; }
-  .imp .flecha { font-size: 18pt; color: var(--texto2); }
-  .imp .num.r { color: var(--rojo-txt); }
-  ul { margin: 0; padding-left: 4.5mm; font-size: 8.6pt; line-height: 1.26; color: #ddd; }
-  li { margin-bottom: 1mm; }
-  li b { color: var(--texto); }
-  .decision { background: rgba(229, 9, 20, .12); border: 1px solid var(--rojo); border-radius: 2mm; padding: 3mm 4mm; font-size: 10pt; line-height: 1.4; }
+  .leyenda { display: flex; gap: 3mm; white-space: nowrap; justify-content: center; font-size: 8.5pt; color: var(--texto2); margin-top: 1mm; }
+  .leyenda i { display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: 50%; margin-right: 1.5mm; vertical-align: -.3mm; }
+
+  /* Tarjetas */
+  .fila3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .card { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 2.5mm; padding: 2.5mm 4mm; }
+  .card h2 { font-size: 10.5pt; margin: 0 0 2mm; line-height: 1.2; }
+  .big { font-size: 19pt; font-weight: 800; color: var(--rojo-txt); line-height: 1; }
+  .big small { font-size: 10pt; color: var(--texto2); font-weight: 600; }
+  .txt { font-size: 8.6pt; color: var(--texto2); margin: 1.5mm 0 0; line-height: 1.3; }
+  .txt b { color: var(--texto); }
+  .waffle { display: grid; grid-template-columns: repeat(10, 1fr); gap: .8mm; margin-top: 2mm; }
+  .waffle i { aspect-ratio: 2.2; background: #3a3a3a; border-radius: .7mm; }
+  .waffle i.r { background: var(--rojo); }
+  .anios { display: grid; grid-template-columns: repeat(15, 1fr); gap: .8mm; margin-top: 3.5mm; }
+  .anios i { height: 5mm; background: var(--rojo); border-radius: .7mm; }
+  .eje { display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--texto2); margin-top: 1mm; }
+  .podio { display: flex; align-items: flex-end; gap: 1.5mm; height: 16mm; margin-top: 2mm; }
+  .podio div { flex: 1; text-align: center; font-size: 8pt; font-weight: 700; padding-top: 1mm; border-radius: 1mm 1mm 0 0; background: #3a3a3a; color: var(--texto2); }
+  .podio .p1 { height: 100%; background: var(--rojo); color: #fff; }
+  .podio .p2 { height: 62%; } .podio .p3 { height: 42%; }
+
+  /* Gráficos */
+  .dos { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4mm; }
+  .barras { margin-top: 2mm; }
+  .bar { display: flex; align-items: center; gap: 2mm; font-size: 8.6pt; margin-bottom: 1.5mm; }
+  .bar span { width: 20mm; color: var(--texto2); }
+  .bar div { height: 5mm; border-radius: 1mm; display: flex; align-items: center; padding-left: 2mm; font-weight: 700; font-size: 8pt; color: #fff; }
+  .bar.a div { background: var(--rojo); } .bar.b div { background: #6b6b6b; } .bar.c div { background: var(--azul); color: #101010; }
+  .pos { position: relative; }
+  .linea-total { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed var(--texto); }
+  .linea-total::after { content: "total 18 %"; position: absolute; bottom: -4.5mm; left: -8mm; font-size: 7.5pt; color: var(--texto2); white-space: nowrap; }
+
+  .imp { margin-top: 2mm; }
+  .imp .b { display: flex; margin-bottom: 2mm; align-items: center; font-size: 9pt; }
+  .imp .b div { height: 6mm; display: flex; align-items: center; padding-left: 2mm; font-weight: 800; }
+  .imp .antes div { width: 70%; background: #555; border-radius: 1mm; }
+  .imp .desp .base { width: 70%; background: #8a1218; border-radius: 1mm 0 0 1mm; }
+  .imp .desp .plus { width: 7.8%; background: var(--rojo); border-radius: 0 1mm 1mm 0; padding-left: 0; justify-content: center; font-size: 8pt; }
+  .imp .desp .mas { margin-left: 2mm; color: var(--rojo-txt); font-weight: 800; }
+
+  /* Tira de película */
+  .tira { background: #0b0b0b; border: 1px solid var(--borde); border-radius: 2.5mm; padding: 2.5mm 3mm 3mm; }
+  .tira h2 { font-size: 11pt; margin: 0 0 .5mm; }
+  .tira .txt { margin: 0 0 2mm; }
+  .rollo { position: relative; padding: 2.6mm 0; background: #262626; border-radius: 1mm;
+    background-image: radial-gradient(circle, #0b0b0b 0 .8mm, transparent .85mm), radial-gradient(circle, #0b0b0b 0 .8mm, transparent .85mm);
+    background-size: 5mm 2.4mm, 5mm 2.4mm; background-position: 1.5mm 0, 1.5mm 100%; background-repeat: repeat-x, repeat-x; margin-bottom: 1.6mm; }
+  .cuadros { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.6mm; padding: 0 1.8mm; }
+  .cuadro { height: 12.5mm; border-radius: 1mm; padding: 1.6mm 1.8mm; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(160deg, #e50914, #7a0710); }
+  .cuadro:nth-child(even) { background: linear-gradient(160deg, #3d6f99, #1d3a55); }
+  .cuadro b { font-size: 10pt; line-height: 1; color: rgba(255,255,255,.55); }
+  .cuadro span { font-size: 8pt; font-weight: 700; line-height: 1.15; color: #fff; }
+  .nota { font-size: 8pt; color: var(--texto2); margin: 1mm 0 0; }
+
+  /* Límites y riesgos */
+  .fila4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+  .mini { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 2mm; padding: 2mm 2.5mm; display: flex; gap: 2mm; align-items: flex-start; font-size: 8pt; line-height: 1.22; color: var(--texto2); }
+  .mini svg { flex: none; width: 6mm; height: 6mm; }
+  .mini b { display: block; color: var(--texto); font-size: 8.8pt; margin-bottom: .5mm; }
+  .titulo-s { font-size: 10.5pt; font-weight: 700; margin: 0 0 -1.5mm; }
+
+  .decision { background: rgba(229,9,20,.14); border: 1px solid var(--rojo); border-radius: 2.5mm; padding: 2.4mm 4mm; font-size: 9.5pt; line-height: 1.35; display: flex; align-items: center; gap: 4mm; }
+  .decision svg { flex: none; width: 10mm; height: 10mm; }
   .decision b { color: #fff; }
-  .pie { margin-top: auto; display: flex; justify-content: space-between; gap: 6mm; font-size: 7.5pt; color: var(--texto2); border-top: 1px solid var(--borde); padding-top: 2.5mm; }
+  .pie { margin-top: auto; display: flex; justify-content: space-between; gap: 6mm; font-size: 7.3pt; color: var(--texto2); border-top: 1px solid var(--borde); padding-top: 2mm; }
 </style>
 </head>
 <body>
 <div class="hoja">
   <div class="top"><div class="logo">STREAMVIEW</div><span>Infografía para la Gerencia de Marketing · catálogo 2010–2025</span></div>
 
-  <div>
-    <span class="eti">EL HALLAZGO</span>
-    <h1>Casi la mitad de las películas de <em>Animación</em> cumplen la regla de priorización; en el total de películas con ≥ 72 votos, menos de 1 de cada 5</h1>
-    <p class="sub">Pregunta: <b>¿qué contenidos priorizar en las próximas campañas promocionales?</b></p>
-    <div class="regla"><b>Apuesta segura</b> = película con atención sobre la mediana del catálogo (11,1) y nota de 7 o más, contando solo películas con al menos 72 votos (11.029). Es una etiqueta para priorizar qué probar, no una garantía de éxito.</div>
+  <div class="hero">
+    <div>
+      <h1>Si hay que elegir qué probar primero, <em>Animación</em> es la categoría prioritaria</h1>
+      <p class="sub">¿Qué contenidos priorizar en las próximas campañas? Casi la mitad de sus películas cumplen la regla; en el total de películas con ≥ 72 votos, menos de 1 de cada 5.</p>
+      <div class="regla"><b>Apuesta segura:</b> película con atención sobre la mediana (11,1), nota 7 o más y al menos 72 votos (11.029 películas). Sirve para priorizar qué probar, no garantiza éxito.</div>
+    </div>
+    <div>
+      <svg viewBox="0 0 140 140" width="100%" role="img" aria-label="Película de Animación que cumple la regla: 46 %. Total de películas: 18 %">
+        <circle cx="70" cy="70" r="68" fill="#1f1f1f" stroke="#333" stroke-width="1.5"/>
+        <g fill="#141414" stroke="#333">
+          <circle cx="70" cy="16" r="8"/><circle cx="116.8" cy="43" r="8"/><circle cx="116.8" cy="97" r="8"/>
+          <circle cx="70" cy="124" r="8"/><circle cx="23.2" cy="97" r="8"/><circle cx="23.2" cy="43" r="8"/>
+        </g>
+        <g fill="none" transform="rotate(-90 70 70)" stroke-linecap="round">
+          <circle cx="70" cy="70" r="36" stroke="#333" stroke-width="10"/>
+          <circle cx="70" cy="70" r="36" stroke="#e50914" stroke-width="10" stroke-dasharray="104 226.2"/>
+          <circle cx="70" cy="70" r="23" stroke="#333" stroke-width="6"/>
+          <circle cx="70" cy="70" r="23" stroke="#8ab4d6" stroke-width="6" stroke-dasharray="26 144.5"/>
+        </g>
+        <text x="70" y="75" text-anchor="middle" font-size="14" font-weight="800" fill="#f5f5f1">46 %</text>
+      </svg>
+      <div class="leyenda"><span><i style="background:#e50914"></i>Animación</span><span><i style="background:#8ab4d6"></i>Total 18 %</span></div>
+    </div>
   </div>
 
-  <div class="kpis">
-    <div class="kpi"><div class="v">46 % <small>vs. 18 %</small></div><div class="e">de las películas de <b>Animación</b> cumplen la regla, frente al 18 % del total con ≥ 72 votos: <b>2,6 veces esa proporción</b> (502 de 1.099)</div></div>
-    <div class="kpi"><div class="v">24 %</div><div class="e">del <b>top 50 de popularidad</b> es Animación (12 de 50), aunque es solo el 10 % del catálogo</div></div>
-    <div class="kpi"><div class="v">15 de 15</div><div class="e">años (2010–2024) en que Animación supera la proporción del total; también es <b>primera con 9, 30 o 72 votos</b></div></div>
+  <div class="fila3">
+    <div class="card">
+      <div class="big">2,6×</div>
+      <p class="txt">la proporción del total: <b>502 de 1.099</b> películas de Animación son apuesta segura.</p>
+      <div class="podio" style="margin-top:2mm;height:12mm"><div class="p1" style="height:100%">46 %</div><div class="p3" style="height:45%">18 %</div></div>
+      <div class="eje"><span>Animación</span><span>Total</span></div>
+    </div>
+    <div class="card">
+      <div class="big">24 %<small> del top 50</small></div>
+      <p class="txt">12 de las 50 más populares, con solo el <b>10 %</b> del catálogo.</p>
+      <div class="waffle" id="waffle"></div>
+    </div>
+    <div class="card">
+      <div class="big">15 de 15<small> años</small></div>
+      <p class="txt">Animación supera al total <b>cada año</b>, de 2010 a 2024.</p>
+      <div class="anios" id="anios"></div>
+      <div class="eje"><span>2010</span><span>2024</span></div>
+    </div>
   </div>
 
   <div class="dos">
-    <div class="bloque">
-      <h2>Ningún otro género se le acerca: el segundo llega al 33 %</h2>
-      <svg viewBox="0 0 420 165" width="100%" style="max-height:31mm" role="img" aria-label="Porcentaje de apuestas seguras: Animación 46 %, Bélica 33 %, Drama 21 %, Acción 20 %; total de películas 18 %"><g font-size="12" fill="#f5f5f1"><text x="0" y="20">Animación</text><rect x="95" y="6" width="285" height="18" rx="3" fill="#e50914"/><text x="386" y="20" font-weight="700">46 %</text><text x="0" y="48">Bélica (2.º)</text><rect x="95" y="34" width="205" height="18" rx="3" fill="#6b6b6b"/><text x="306" y="48">33 %</text><text x="0" y="76">Drama</text><rect x="95" y="62" width="130" height="18" rx="3" fill="#8ab4d6"/><text x="231" y="76">21 %</text><text x="0" y="104">Acción</text><rect x="95" y="90" width="124" height="18" rx="3" fill="#8ab4d6"/><text x="225" y="104">20 %</text><line x1="204.1" y1="2" x2="204.1" y2="114" stroke="#f5f5f1" stroke-dasharray="3 3"/><text x="204.1" y="130" text-anchor="middle" fill="#b8b8b8" font-size="10.5">total 18 %</text><text x="95" y="150" fill="#b8b8b8" font-size="10">% de películas del género que son apuesta segura (≥ 72 votos)</text></g></svg>
-      <p class="nota">Animación es primera entre 18 géneros con al menos 100 películas. En series no lidera, por eso la decisión es solo para películas.</p>
+    <div class="card">
+      <h2>Ningún otro género se le acerca</h2>
+      <div class="barras pos">
+        <div class="bar a"><span>Animación</span><div style="width:62%">46 %</div></div>
+        <div class="bar b"><span>Bélica</span><div style="width:44%">33 %</div></div>
+        <div class="bar c"><span>Drama</span><div style="width:28%">21 %</div></div>
+        <div class="bar c"><span>Acción</span><div style="width:27%">20 %</div></div>
+        <div class="linea-total" style="left:calc(22mm + 24%)"></div>
+      </div>
+      <p class="txt" style="margin-top:4.5mm">Primera entre 18 géneros con 100 o más películas. También lidera con 9, 30 o 72 votos.</p>
     </div>
-    <div class="bloque">
+    <div class="card">
       <h2>Beneficio esperado del piloto</h2>
-      <p class="sub" style="font-size:9.5pt">Si el costo por registro baja un 10 % (la meta), con el mismo presupuesto:</p>
-      <div class="imp" style="margin:3mm 0"><div class="num">500</div><div class="flecha">→</div><div class="num r">556</div><div class="sub" style="font-size:9.5pt">registros<br><b>+56 sin gastar más</b></div></div>
-      <p class="nota">Ejemplo con 10.000 USD y 20 USD por registro. Conservador: 526 · Optimista: 625. <b style="color:#fff">Es un impacto esperado, no medido:</b> lo confirma el piloto con grupo de control.</p>
+      <p class="txt" style="margin:0">Costo por registro −10 %, mismo presupuesto (10.000 USD):</p>
+      <div class="imp">
+        <div class="b antes"><div>500 registros</div></div>
+        <div class="b desp"><div class="base">556</div><div class="plus">+56</div></div>
+      </div>
+      <p class="txt">Rango: 526 a 625. <b>Es un impacto esperado, no medido:</b> lo confirma el grupo de control.</p>
     </div>
   </div>
 
-  <div class="bloque">
-    <h2>La decisión: un piloto de 4 semanas con estas 10 películas</h2>
-    <p class="sub" style="font-size:9pt">Las 10 películas de Animación con más atención que cumplen la regla (la regla exige 72 votos; de las diez, la que menos tiene suma 132). ~20 % de la pauta; el 80 % restante es el grupo de control. <b>Meta: −10 % de costo por registro.</b></p>
-    <ol class="lista10">
-      <li>Mufasa: The Lion King</li><li>Moana 2</li><li>Dog Man</li><li>Memoir of a Snail</li><li>Flow</li>
-      <li>Despicable Me 4</li><li>The Wild Robot</li><li>Inside Out 2</li><li>Miraculous World: London</li><li>Transformers One</li>
-    </ol>
-    <p class="nota">Reserva de 10 títulos más que cumplen la regla (puestos 11 a 20) para reemplazar uno sin derechos en algún país.</p>
+  <div class="tira">
+    <h2>El piloto: 4 semanas con estas 10 películas</h2>
+    <p class="txt">Las 10 de Animación con más atención que cumplen la regla · 20 % de la pauta · meta −10 % en costo por registro</p>
+    <div class="rollo"><div class="cuadros">
+      <div class="cuadro"><b>1</b><span>Mufasa: The Lion King</span></div>
+      <div class="cuadro"><b>2</b><span>Moana 2</span></div>
+      <div class="cuadro"><b>3</b><span>Dog Man</span></div>
+      <div class="cuadro"><b>4</b><span>Memoir of a Snail</span></div>
+      <div class="cuadro"><b>5</b><span>Flow</span></div>
+    </div></div>
+    <div class="rollo"><div class="cuadros">
+      <div class="cuadro"><b>6</b><span>Despicable Me 4</span></div>
+      <div class="cuadro"><b>7</b><span>The Wild Robot</span></div>
+      <div class="cuadro"><b>8</b><span>Inside Out 2</span></div>
+      <div class="cuadro"><b>9</b><span>Miraculous World: London</span></div>
+      <div class="cuadro"><b>10</b><span>Transformers One</span></div>
+    </div></div>
+    <p class="nota">Reserva: los puestos 11 a 20, por si un título no tiene derechos en algún país.</p>
   </div>
 
-  <div class="dos">
-    <div class="bloque">
-      <h2>Qué limita la conclusión</h2>
-      <ul>
-        <li><b>Sin datos de usuarios:</b> no medimos reproducciones ni retención; por eso el impacto es esperado.</li>
-        <li><b>La fuente es TMDB:</b> su público es mayoritariamente angloparlante y su popularidad favorece lo reciente (47 del top 50 son de 2024–2025).</li>
-        <li><b>Solo películas:</b> en series Animación no es el género con más apuestas seguras.</li>
-      </ul>
+  <p class="titulo-s">Qué limita la conclusión y qué vigilar</p>
+  <div class="fila4">
+    <div class="mini">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8ab4d6" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/><path d="M3 3l18 18" stroke="#ff6a71"/></svg>
+      <div><b>Sin datos de usuarios</b>No hay reproducciones ni retención.</div>
     </div>
-    <div class="bloque">
-      <h2>Riesgos a vigilar</h2>
-      <ul>
-        <li><b>R1 · Que no convierta más:</b> grupo de control; si en la semana 2 el costo no baja, se corta.</li>
-        <li><b>R2 · Título no disponible en el país:</b> validar derechos antes de crear las piezas; usar la reserva.</li>
-        <li><b>¿Y lo infantil?</b> Los datos no lo respaldan: Animación sin contenido familiar tiene aún más apuestas seguras (55 %) y Familiar sin Animación queda en 19 %.</li>
-      </ul>
+    <div class="mini">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8ab4d6" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+      <div><b>Fuente TMDB</b>Público angloparlante; 47 del top 50 son de 2024–2025.</div>
+    </div>
+    <div class="mini">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e50914" stroke-width="2" stroke-linecap="round"><path d="M3 18l5-6 4 4 5-8 4 5"/><path d="M3 21h18"/></svg>
+      <div><b>No convierte más</b>Con grupo de control; si en la semana 2 el costo no baja, se corta.</div>
+    </div>
+    <div class="mini">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e50914" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5l8 14"/></svg>
+      <div><b>Sin derechos</b>Validar por país antes de crear piezas; usar la reserva.</div>
     </div>
   </div>
+  <div class="txt" style="margin:-1mm 0 0">Solo películas: en series, Animación no lidera. Y no es solo "cosa de niños": sin contenido familiar tiene 55 % de apuestas seguras; Familiar sin Animación, 19 %.</div>
 
-  <div class="decision"><b>Decisión que pedimos:</b> aprobar el piloto de 4 semanas con las 10 películas de Animación, confirmar antes sus derechos por país y revisar el costo por registro en la semana 2.</div>
+  <div class="decision">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#e50914" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7"/></svg>
+    <div><b>Decisión que pedimos:</b> aprobar el piloto de 4 semanas con las 10 películas, confirmar sus derechos por país y revisar el costo por registro en la semana 2.</div>
+  </div>
 
   <div class="pie"><span>Fuentes: metadatos de TMDB del catálogo de StreamView (31.918 títulos: 15.963 películas y 15.955 series) y pósters de la API de TMDB. Cifras en docs/cifras_oficiales.md.</span><span>Dashboard: gorgeous-crumble-6facdb.netlify.app</span></div>
 </div>
+<script>
+  var w = document.getElementById('waffle'), a = document.getElementById('anios'), i;
+  for (i = 0; i < 50; i++) w.innerHTML += '<i' + (i < 12 ? ' class="r"' : '') + '></i>';
+  for (i = 0; i < 15; i++) a.innerHTML += '<i></i>';
+</script>
 </body>
 </html>
