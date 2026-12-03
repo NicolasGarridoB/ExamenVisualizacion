@@ -2,7 +2,7 @@
 
 Dashboard interactivo en HTML + JavaScript + Plotly. Responde una sola pregunta: **¿qué contenidos priorizar en las próximas campañas promocionales?**
 
-- **Versión publicada:** https://fabulous-starship-e4249c.netlify.app
+- **Versión publicada:** https://gorgeous-crumble-6facdb.netlify.app
 - **Versión local (respaldo sin conexión):** doble clic en `index.html`. Funciona sin servidor ni internet. Lo único que necesita conexión son los pósters, que se cargan desde TMDB; sin internet se muestra el título en su lugar.
 
 ## Recorrido (Decision Brief)
