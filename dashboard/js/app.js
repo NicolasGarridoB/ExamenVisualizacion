@@ -133,17 +133,17 @@
     $('#h-med').textContent = num(r.med, 1);
     $('#h-seg-an').textContent = pct(an.pct, 0);
     $('#h-seg-cat').textContent = pct(r.total.pct, 0);
-    $('#h-veces').textContent = num(an.pct / r.total.pct, 1) + ' veces más';
+    $('#h-veces').textContent = num(an.pct / r.total.pct, 1) + ' veces la proporción del total';
     const tp = top50(), pCat = C.participacion(D, filtro('Película', 9)).filas.find(x => x.nombre === 'Animación').pct;
     $('#h-top-an').textContent = tp.n ? pct(tp.an / tp.n * 100, 0) : '–';
     $('#h-cat-an').textContent = pct(pCat, 0);
     const q = C.cuadrante(D, filtro('Película', 72), 30), qa = q.genes.find(x => x.nombre === 'Animación');
     $('#h-nota-an').textContent = num(qa.nota, 2);
     $('#h-nota-cat').textContent = num(q.notaGlobal, 2);
-    $('#h-nota-n').textContent = 'Animación (n = ' + num(qa.n) + ') vs. todo el catálogo (n = ' + num(C.kpis(D, filtro('Película', 72)).n) + ')';
-    $('#h-mensaje').innerHTML = 'Si Marketing elige al azar una película de <span class="m-rojo">Animación</span>, casi la mitad de las veces es una apuesta segura; en el catálogo, menos de 2 de cada 10. ' +
+    $('#h-nota-n').textContent = 'Animación (n = ' + num(qa.n) + ') vs. todas las películas con ≥ 72 votos (n = ' + num(C.kpis(D, filtro('Película', 72)).n) + ')';
+    $('#h-mensaje').innerHTML = 'Si Marketing elige al azar una película de <span class="m-rojo">Animación</span>, casi la mitad de las veces es una apuesta segura; entre todas las películas con ≥ 72 votos, menos de 2 de cada 10. ' +
       'El segundo género, ' + seg.nombre + ', llega al ' + pct(seg.pct, 0) + '. Además, Animación es solo el ' + pct(pCat, 0) + ' del catálogo pero el ' + pct(tp.an / tp.n * 100, 0) + ' del top 50: <strong>es el género con más títulos listos para una campaña</strong>.';
-    $('#h-base').textContent = 'Base: ' + num(r.total.n) + ' películas con al menos 72 votos (' + num(an.n) + ' de Animación, ' + num(an.ok) + ' de ellas son apuesta segura; ' + num(r.total.ok) + ' en todo el catálogo). Top 50 = las 50 películas con mayor popularidad en TMDB.';
+    $('#h-base').textContent = 'Base: ' + num(r.total.n) + ' películas con al menos 72 votos (' + num(an.n) + ' de Animación, ' + num(an.ok) + ' de ellas son apuesta segura; ' + num(r.total.ok) + ' en todas). Top 50 = las 50 películas con mayor popularidad en TMDB.';
   }
 
   /* ---------- 3 · Evidencia ---------- */
@@ -224,7 +224,7 @@
     const tipoTxt = esPeli ? 'películas' : 'series';
     $('#sub-graf-seg').textContent = '% de las ' + tipoTxt + ' de cada género con atención ≥ ' + num(r.med, 1) + ' y nota ≥ 7 · ' + tipoTxt + ' con ≥ ' + st.umbral + ' votos · géneros con al menos 100 títulos';
     $('#t-graf-seg').textContent = pos === 1
-      ? 'En ' + tipoTxt + ' con ≥ ' + st.umbral + ' votos, Animación es el género con más apuestas seguras: ' + num(an.pct, 1) + ' % vs. ' + num(r.total.pct, 1) + ' % del catálogo (' + num(an.pct / r.total.pct, 1) + ' veces)'
+      ? 'En ' + tipoTxt + ' con ≥ ' + st.umbral + ' votos, Animación es el género con más apuestas seguras: ' + num(an.pct, 1) + ' % vs. ' + num(r.total.pct, 1) + ' % del total (' + num(an.pct / r.total.pct, 1) + ' veces esa proporción)'
       : 'En ' + tipoTxt + ' Animación no lidera: ' + lider.nombre + ' tiene más apuestas seguras (' + pct(lider.pct, 0) + ' vs. ' + pct(an.pct, 0) + ')';
     $('#t-evidencia').textContent = esPeli
       ? 'Animación tiene la mayor proporción de apuestas seguras, y lo mantiene con cualquier mínimo de votos'
@@ -240,7 +240,7 @@
       xaxis: { range: [0, Math.max(...gs.map(g => g.pct)) * 1.05], ticksuffix: ' %', gridcolor: COLOR.grid, zeroline: false, title: { text: (st.tipo === 'Película' ? 'Películas' : 'Series') + ' del género que son apuesta segura (%)', font: { size: 13, color: COLOR.texto2 } } },
       yaxis: { automargin: true, tickfont: { size: 13 } },
       shapes: [{ type: 'line', xref: 'x', yref: 'paper', layer: 'below', x0: r.total.pct, x1: r.total.pct, y0: 0, y1: 1, line: { color: '#bbb', width: 1.5, dash: 'dash' } }],
-      annotations: [{ xref: 'x', yref: 'paper', x: r.total.pct, y: 1, yanchor: 'bottom', xanchor: 'left', showarrow: false, text: ' referencia del catálogo ' + pct(r.total.pct, 1), font: { color: COLOR.texto2, size: 12 } }]
+      annotations: [{ xref: 'x', yref: 'paper', x: r.total.pct, y: 1, yanchor: 'bottom', xanchor: 'left', showarrow: false, text: ' total de la base ' + pct(r.total.pct, 1), font: { color: COLOR.texto2, size: 12 } }]
         .concat(gs.map(g => ({ xref: 'paper', yref: 'y', x: 1.01, y: g.nombre, xanchor: 'left', showarrow: false, text: pct(g.pct, 0), font: { color: g.nombre === 'Animación' ? '#ff6a71' : COLOR.texto2, size: 13 } }))),
     });
     tablasDatos['g-segura'] = {
@@ -274,9 +274,9 @@
   /* ---------- 4 · Recomendación ---------- */
   function renderRecomendacion() {
     const r = regla('Película', 72), an = r.genes.find(g => g.nombre === 'Animación'), cand = candidatos(), diez = cand.slice(0, 10);
-    $('#rec-como').innerHTML = 'Regla de <strong>apuesta segura</strong>: atención sobre la mediana del catálogo (' + num(r.med, 1) + ') y nota de 7 o más, con al menos 72 votos. De las ' + num(an.ok) + ' películas de Animación que la cumplen, tomamos las <strong>10 con más atención hoy</strong>. Todas tienen al menos ' + num(Math.min(...diez.map(x => x.c))) + ' votos.';
+    $('#rec-como').innerHTML = 'Regla de <strong>apuesta segura</strong>: atención sobre la mediana del catálogo (' + num(r.med, 1) + ') y nota de 7 o más, con al menos 72 votos. De las ' + num(an.ok) + ' películas de Animación que la cumplen, tomamos las <strong>10 con más atención hoy</strong>. La regla exige 72 votos; de las diez, la que tiene menos tiene ' + num(Math.min(...diez.map(x => x.c))) + ', y la de menor atención tiene ' + num(Math.min(...diez.map(x => x.p)), 1) + ', muy sobre el mínimo de ' + num(r.med, 1) + '.';
     const tp = top50();
-    $('#rec-porque').innerHTML = 'Es el género con más apuestas seguras: <strong>' + pct(an.pct, 0) + '</strong> de sus películas, contra ' + pct(r.total.pct, 0) + ' del catálogo (' + num(an.pct / r.total.pct, 1) + ' veces). Lo mantiene con cualquier mínimo de votos y en los 15 años analizados, y pone ' + num(tp.an) + ' películas en el top 50.';
+    $('#rec-porque').innerHTML = 'Es el género con más apuestas seguras: <strong>' + pct(an.pct, 0) + '</strong> de sus películas, contra ' + pct(r.total.pct, 0) + ' de todas las películas con ≥ 72 votos (' + num(an.pct / r.total.pct, 1) + ' veces esa proporción). Lo mantiene con cualquier mínimo de votos y en los 15 años analizados, y pone ' + num(tp.an) + ' películas en el top 50.';
     renderLista();
   }
 
@@ -297,7 +297,7 @@
     $('#cap-lista').textContent = L.cap;
     if (st.lista === 'piloto') {
       const minC = Math.min(...lista.map(x => x.c)), minV = Math.min(...lista.map(x => x.v));
-      $('#t-lista').textContent = 'Las 10 películas del piloto: todas con nota de 7 o más (mínimo ' + num(minV, 2) + ') y al menos ' + num(minC) + ' votos';
+      $('#t-lista').textContent = 'Las 10 películas del piloto cumplen la regla (≥ 72 votos, nota ≥ 7, atención ≥ mediana); la que menos votos tiene suma ' + num(minC);
     } else {
       $('#t-lista').textContent = 'Reserva: ' + lista.length + ' películas más que cumplen la regla, por si un título no está disponible';
     }

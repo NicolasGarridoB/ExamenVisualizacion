@@ -8,12 +8,12 @@
   :root { --fondo:#141414; --tarjeta:#1f1f1f; --borde:#333; --texto:#f5f5f1; --texto2:#b8b8b8; --rojo:#e50914; --rojo-txt:#ff6a71; --azul:#8ab4d6; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Inter, Roboto, "Segoe UI", Arial, sans-serif; }
-  .hoja { width: 210mm; height: 297mm; padding: 9mm 12mm 7mm; display: flex; flex-direction: column; gap: 2.4mm; overflow: hidden; font-size: 9pt; }
+  .hoja { width: 210mm; height: 297mm; padding: 9mm 12mm 7mm; display: flex; flex-direction: column; gap: 1.6mm; overflow: hidden; font-size: 9pt; }
   .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--borde); padding-bottom: 3mm; }
   .logo { color: var(--rojo); font-weight: 800; letter-spacing: .16em; font-size: 15pt; }
   .top span { color: var(--texto2); font-size: 9pt; }
   .eti { display: inline-block; background: var(--rojo); color: #fff; font-weight: 800; letter-spacing: .18em; font-size: 8pt; padding: 1mm 3mm; border-radius: 1mm; }
-  h1 { font-size: 17.5pt; line-height: 1.1; margin: 2mm 0 1.5mm; }
+  h1 { font-size: 16.5pt; line-height: 1.1; margin: 2mm 0 1.5mm; }
   h1 em { font-style: normal; color: var(--rojo-txt); }
   .sub { color: var(--texto2); font-size: 9.5pt; margin: 0; }
   .sub b { color: var(--texto); }
@@ -23,7 +23,7 @@
   .kpi .v small { font-size: 12pt; color: var(--texto2); font-weight: 600; }
   .kpi .e { font-size: 8.8pt; color: var(--texto2); margin-top: 1.5mm; }
   .kpi .e b { color: var(--texto); }
-  .bloque { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 2mm; padding: 3mm 4mm; }
+  .bloque { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 2mm; padding: 2.4mm 4mm; }
   h2 { font-size: 11pt; margin: 0 0 2.5mm; }
   .nota { font-size: 8.5pt; color: var(--texto2); margin: 1.5mm 0 0; }
   .dos { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4mm; }
@@ -43,7 +43,7 @@
   .imp .num { font-size: 19pt; font-weight: 800; }
   .imp .flecha { font-size: 18pt; color: var(--texto2); }
   .imp .num.r { color: var(--rojo-txt); }
-  ul { margin: 0; padding-left: 4.5mm; font-size: 8.8pt; line-height: 1.32; color: #ddd; }
+  ul { margin: 0; padding-left: 4.5mm; font-size: 8.6pt; line-height: 1.26; color: #ddd; }
   li { margin-bottom: 1mm; }
   li b { color: var(--texto); }
   .decision { background: rgba(229, 9, 20, .12); border: 1px solid var(--rojo); border-radius: 2mm; padding: 3mm 4mm; font-size: 10pt; line-height: 1.4; }
@@ -57,21 +57,21 @@
 
   <div>
     <span class="eti">EL HALLAZGO</span>
-    <h1>Casi la mitad de las películas de <em>Animación</em> son una apuesta segura para campañas; en el catálogo, menos de 1 de cada 5</h1>
+    <h1>Casi la mitad de las películas de <em>Animación</em> cumplen la regla de priorización; en el total de películas con ≥ 72 votos, menos de 1 de cada 5</h1>
     <p class="sub">Pregunta: <b>¿qué contenidos priorizar en las próximas campañas promocionales?</b></p>
-    <div class="regla"><b>Apuesta segura</b> = película con atención sobre la mediana del catálogo (11,1) y nota de 7 o más, contando solo películas con al menos 72 votos (11.029 películas).</div>
+    <div class="regla"><b>Apuesta segura</b> = película con atención sobre la mediana del catálogo (11,1) y nota de 7 o más, contando solo películas con al menos 72 votos (11.029). Es una etiqueta para priorizar qué probar, no una garantía de éxito.</div>
   </div>
 
   <div class="kpis">
-    <div class="kpi"><div class="v">46 % <small>vs. 18 %</small></div><div class="e">de las películas de <b>Animación</b> son apuesta segura, frente al catálogo: <b>2,6 veces más</b> (502 de 1.099)</div></div>
+    <div class="kpi"><div class="v">46 % <small>vs. 18 %</small></div><div class="e">de las películas de <b>Animación</b> cumplen la regla, frente al 18 % del total con ≥ 72 votos: <b>2,6 veces esa proporción</b> (502 de 1.099)</div></div>
     <div class="kpi"><div class="v">24 %</div><div class="e">del <b>top 50 de popularidad</b> es Animación (12 de 50), aunque es solo el 10 % del catálogo</div></div>
-    <div class="kpi"><div class="v">15 de 15</div><div class="e">años (2010–2024) en que Animación tiene más apuestas seguras que el catálogo; también es <b>primera con 9, 30 o 72 votos</b></div></div>
+    <div class="kpi"><div class="v">15 de 15</div><div class="e">años (2010–2024) en que Animación supera la proporción del total; también es <b>primera con 9, 30 o 72 votos</b></div></div>
   </div>
 
   <div class="dos">
     <div class="bloque">
       <h2>Ningún otro género se le acerca: el segundo llega al 33 %</h2>
-      <svg viewBox="0 0 420 165" width="100%" style="max-height:31mm" role="img" aria-label="Porcentaje de apuestas seguras: Animación 46 %, Bélica 33 %, Drama 21 %, Acción 20 %; catálogo 18 %"><g font-size="12" fill="#f5f5f1"><text x="0" y="20">Animación</text><rect x="95" y="6" width="285" height="18" rx="3" fill="#e50914"/><text x="386" y="20" font-weight="700">46 %</text><text x="0" y="48">Bélica (2.º)</text><rect x="95" y="34" width="205" height="18" rx="3" fill="#6b6b6b"/><text x="306" y="48">33 %</text><text x="0" y="76">Drama</text><rect x="95" y="62" width="130" height="18" rx="3" fill="#8ab4d6"/><text x="231" y="76">21 %</text><text x="0" y="104">Acción</text><rect x="95" y="90" width="124" height="18" rx="3" fill="#8ab4d6"/><text x="225" y="104">20 %</text><line x1="204.1" y1="2" x2="204.1" y2="114" stroke="#f5f5f1" stroke-dasharray="3 3"/><text x="204.1" y="130" text-anchor="middle" fill="#b8b8b8" font-size="10.5">catálogo 18 %</text><text x="95" y="150" fill="#b8b8b8" font-size="10">% de películas del género que son apuesta segura (≥ 72 votos)</text></g></svg>
+      <svg viewBox="0 0 420 165" width="100%" style="max-height:31mm" role="img" aria-label="Porcentaje de apuestas seguras: Animación 46 %, Bélica 33 %, Drama 21 %, Acción 20 %; total de películas 18 %"><g font-size="12" fill="#f5f5f1"><text x="0" y="20">Animación</text><rect x="95" y="6" width="285" height="18" rx="3" fill="#e50914"/><text x="386" y="20" font-weight="700">46 %</text><text x="0" y="48">Bélica (2.º)</text><rect x="95" y="34" width="205" height="18" rx="3" fill="#6b6b6b"/><text x="306" y="48">33 %</text><text x="0" y="76">Drama</text><rect x="95" y="62" width="130" height="18" rx="3" fill="#8ab4d6"/><text x="231" y="76">21 %</text><text x="0" y="104">Acción</text><rect x="95" y="90" width="124" height="18" rx="3" fill="#8ab4d6"/><text x="225" y="104">20 %</text><line x1="204.1" y1="2" x2="204.1" y2="114" stroke="#f5f5f1" stroke-dasharray="3 3"/><text x="204.1" y="130" text-anchor="middle" fill="#b8b8b8" font-size="10.5">total 18 %</text><text x="95" y="150" fill="#b8b8b8" font-size="10">% de películas del género que son apuesta segura (≥ 72 votos)</text></g></svg>
       <p class="nota">Animación es primera entre 18 géneros con al menos 100 películas. En series no lidera, por eso la decisión es solo para películas.</p>
     </div>
     <div class="bloque">
@@ -84,7 +84,7 @@
 
   <div class="bloque">
     <h2>La decisión: un piloto de 4 semanas con estas 10 películas</h2>
-    <p class="sub" style="font-size:9pt">Las 10 películas de Animación con más atención que cumplen la regla (todas con nota de 7 o más y al menos 132 votos). ~20 % de la pauta; el 80 % restante es el grupo de control. <b>Meta: −10 % de costo por registro.</b></p>
+    <p class="sub" style="font-size:9pt">Las 10 películas de Animación con más atención que cumplen la regla (la regla exige 72 votos; de las diez, la que menos tiene suma 132). ~20 % de la pauta; el 80 % restante es el grupo de control. <b>Meta: −10 % de costo por registro.</b></p>
     <ol class="lista10">
       <li>Mufasa: The Lion King</li><li>Moana 2</li><li>Dog Man</li><li>Memoir of a Snail</li><li>Flow</li>
       <li>Despicable Me 4</li><li>The Wild Robot</li><li>Inside Out 2</li><li>Miraculous World: London</li><li>Transformers One</li>
